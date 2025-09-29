@@ -54,3 +54,9 @@ jobs:
         run: mvn --batch-mode deploy -Drevision=${{ github.event.release.tag_name }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Trigger Keycloak Configuration Repo
+        run: |
+          gh workflow dispatch keycloak-config.yml --repo ArteGEIE/keycloak-configuration --ref main --field version=${{ github.event.release.tag_name }} --field plugin=${{ github.event.repository.name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
