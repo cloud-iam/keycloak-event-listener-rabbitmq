@@ -57,6 +57,6 @@ jobs:
 
       - name: Trigger Keycloak Configuration Repo
         run: |
-          gh workflow dispatch keycloak-config.yml --repo ArteGEIE/keycloak-configuration --ref main --field version=${{ github.event.release.tag_name }} --field plugin=${{ github.event.repository.name }}
+          gh workflow run update-plugin.yml --repo ArteGEIE/keycloak-configuration --ref main -f "version=${{ github.event.release.tag_name }}" -f "plugin=${{ github.event.repository.name }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
