@@ -37,11 +37,11 @@ jobs:
           fi
 
           if [[ "$VERSION" == "" ]]; then
-            echo "No Java version found in pom.xml, using fallback"
+            echo "::warning::No Java version found in pom.xml, using fallback"
             VERSION="21"
           fi
 
-          echo "Detected Java version: $VERSION"
+          echo "::notice::Detected Java version: $VERSION"
 
           echo "java_version=$VERSION" >> $GITHUB_OUTPUT
 
